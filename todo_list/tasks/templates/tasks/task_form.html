@@ -1,0 +1,98 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}
+{{ title }}
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+<div class="col-md-8">
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+<h4>{{ title }}</h4>
+
+</div>
+
+<div class="card-body">
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <div class="mb-3">
+
+        <label class="form-label">
+
+            Title
+
+        </label>
+
+        {{ form.title }}
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+
+            Description
+
+        </label>
+
+        {{ form.description }}
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+
+            Due Date
+
+        </label>
+
+        {{ form.due_date }}
+
+    </div>
+
+    <div class="form-check mb-3">
+
+        {{ form.completed }}
+
+        <label class="form-check-label">
+
+            Completed
+
+        </label>
+
+    </div>
+
+    <button class="btn btn-success">
+
+        Save Task
+
+    </button>
+
+    <a href="{% url 'task_list' %}"
+       class="btn btn-secondary">
+
+        Cancel
+
+    </a>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
